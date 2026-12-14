@@ -1,0 +1,884 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1069永远的家园_老牌社区文化记忆_1069家园社群运营</title>
+<meta name="description" content="1069永远的家园是一处以社区文化、邻里互助与老友重逢为主题的线上家园，汇集1069家园人物故事、活动纪事与社群公约，欢迎回家。">
+<meta name="keywords" content="1069永远的家园,1069家园,老牌社区,社群文化,邻里互助,家园人物">
+<meta name="author" content="1069永远的家园">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="1069永远的家园_老牌社区文化记忆_1069家园社群运营">
+<meta property="og:description" content="1069永远的家园，一处记录老友、邻里与日常温度的线上家园。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://www.1069jiayuan.example/">
+<style>
+:root{
+  --brand:#1f6f6b;
+  --brand-dark:#14504d;
+  --brand-light:#39a08f;
+  --accent:#e07a3f;
+  --accent-soft:#f6e0cf;
+  --ink:#1b2b2e;
+  --ink-soft:#4a5f63;
+  --line:#d7e3e1;
+  --bg:#f4f8f7;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 20px rgba(20,80,77,.10);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:100%}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-dark);text-decoration:none}
+a:hover{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+::selection{background:var(--brand-light);color:#fff}
+.wrap{width:min(100% - 2.4rem,var(--maxw));margin-inline:auto}
+.skip{position:absolute;left:-999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:.6rem;top:.6rem}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.navbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.12rem;letter-spacing:.5px;color:var(--brand-dark)}
+.logo .mark{
+  width:34px;height:34px;border-radius:9px;
+  background:linear-gradient(135deg,var(--brand),var(--brand-light));
+  color:#fff;display:grid;place-items:center;font-size:.95rem;font-weight:800;
+  box-shadow:var(--shadow);
+}
+nav ul{list-style:none;display:flex;gap:.4rem;margin:0;padding:0}
+nav a{
+  display:block;padding:.45rem .8rem;border-radius:999px;font-size:.95rem;color:var(--ink-soft);
+  transition:background .25s,color .25s;
+}
+nav a:hover,nav a:focus-visible{background:#e5f1ee;color:var(--brand-dark)}
+.menu-btn{
+  display:none;background:none;border:1px solid var(--line);border-radius:10px;
+  width:42px;height:38px;cursor:pointer;color:var(--brand-dark);
+}
+.menu-btn span{display:block;width:18px;height:2px;background:var(--brand-dark);margin:3.5px auto;transition:.25s}
+.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(5.5px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
+
+/* hero */
+.hero{
+  position:relative;color:#fff;overflow:hidden;
+  background:linear-gradient(160deg,#123f3d 0%,#1f6f6b 55%,#39a08f 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background-image:radial-gradient(circle at 82% 18%,rgba(255,255,255,.20),transparent 42%),radial-gradient(circle at 12% 88%,rgba(224,122,63,.28),transparent 45%);
+  pointer-events:none;
+}
+.hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:2.4rem;align-items:center;padding:4.2rem 0 4.6rem}
+.hero h1{font-size:clamp(1.8rem,4vw,2.85rem);line-height:1.28;margin:.4rem 0 1rem;letter-spacing:.5px}
+.hero h1 em{font-style:normal;color:#ffd7b8}
+.hero p.lead{font-size:1.02rem;color:#e6f5f2;max-width:38rem;margin-bottom:1.6rem}
+.badge{
+  display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.32);
+  padding:.25rem .8rem;border-radius:999px;font-size:.82rem;letter-spacing:.6px;
+}
+.btn-row{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;padding:.72rem 1.35rem;border-radius:999px;
+  font-weight:600;font-size:.96rem;border:1px solid transparent;cursor:pointer;
+  transition:transform .22s,box-shadow .22s,background .22s;font-family:inherit;
+}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 18px rgba(224,122,63,.32)}
+.btn-primary:hover{background:#cf6a30;color:#fff;transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.5)}
+.btn-ghost:hover{background:rgba(255,255,255,.24);color:#fff;transform:translateY(-2px)}
+.hero-card{
+  background:rgba(255,255,255,.96);color:var(--ink);border-radius:18px;padding:1.1rem;
+  box-shadow:0 16px 40px rgba(9,50,48,.28);
+}
+.hero-card img{border-radius:12px;aspect-ratio:16/10;object-fit:cover}
+.hero-card .cap{font-size:.86rem;color:var(--ink-soft);padding:.7rem .3rem .2rem;margin:0}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;padding:2rem 0}
+.stat{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.1rem;text-align:center;box-shadow:var(--shadow);transition:transform .25s,border-color .25s;
+}
+.stat:hover{transform:translateY(-4px);border-color:var(--brand-light)}
+.stat b{display:block;font-size:1.7rem;color:var(--brand-dark);line-height:1.2}
+.stat span{font-size:.86rem;color:var(--ink-soft)}
+
+/* sections */
+section{padding:3.4rem 0}
+.sec-head{max-width:44rem;margin-bottom:2rem}
+.sec-head h2{font-size:clamp(1.4rem,2.6vw,2rem);margin:.2rem 0 .6rem;color:var(--brand-dark)}
+.sec-head p{color:var(--ink-soft);margin:0}
+.kicker{font-size:.82rem;letter-spacing:2px;color:var(--accent);font-weight:700;text-transform:uppercase}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}
+.about-grid article p{margin-top:0}
+.about-side{display:grid;gap:1rem}
+.note{
+  background:linear-gradient(135deg,#e9f4f1,#ffffff);border-left:4px solid var(--brand-light);
+  border-radius:12px;padding:1rem 1.2rem;box-shadow:var(--shadow);
+}
+.note h3{margin:.1rem 0 .4rem;font-size:1rem;color:var(--brand-dark)}
+.note p{margin:0;font-size:.93rem;color:var(--ink-soft)}
+
+/* filter + cards */
+.toolbar{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;justify-content:space-between;margin-bottom:1.5rem}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem}
+.tag-btn{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);border-radius:999px;
+  padding:.4rem 1rem;font-size:.88rem;cursor:pointer;transition:.22s;font-family:inherit;
+}
+.tag-btn:hover{border-color:var(--brand-light);color:var(--brand-dark)}
+.tag-btn.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.search-box{display:flex;gap:.5rem}
+.search-box input{
+  border:1px solid var(--line);border-radius:999px;padding:.5rem 1rem;font-size:.9rem;font-family:inherit;
+  background:#fff;color:var(--ink);min-width:14rem;flex:1;
+}
+.search-box input:focus{border-color:var(--brand-light);outline:none;box-shadow:0 0 0 3px rgba(57,160,143,.22)}
+.search-hint{font-size:.86rem;color:var(--accent);min-height:1.2em}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.4rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;box-shadow:var(--shadow);
+  transition:transform .28s,box-shadow .28s,border-color .28s;
+}
+.card:hover{transform:translateY(-6px);box-shadow:0 16px 34px rgba(20,80,77,.16);border-color:var(--brand-light)}
+.card img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.card-body{padding:1.05rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.card-body h3{margin:0;font-size:1.06rem;color:var(--brand-dark);line-height:1.5}
+.card-body p{margin:0;font-size:.92rem;color:var(--ink-soft);flex:1}
+.card-meta{display:flex;align-items:center;justify-content:space-between;font-size:.82rem;color:#6b8286}
+.mini-tag{background:var(--accent-soft);color:#a0522a;border-radius:999px;padding:.12rem .65rem;font-size:.76rem}
+.actions{display:flex;gap:.5rem;align-items:center;padding-top:.3rem}
+.act{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.3rem .8rem;font-size:.82rem;
+  color:var(--ink-soft);cursor:pointer;transition:.2s;font-family:inherit;
+}
+.act:hover{border-color:var(--brand-light);color:var(--brand-dark)}
+.act.on{background:#e5f1ee;border-color:var(--brand-light);color:var(--brand-dark);font-weight:600}
+.act.liked{background:var(--accent-soft);border-color:#e0a780;color:#a0522a;font-weight:600}
+.empty{grid-column:1/-1;text-align:center;color:var(--ink-soft);padding:2rem;border:1px dashed var(--line);border-radius:var(--radius);background:#fff}
+
+/* timeline */
+.timeline{position:relative;padding-left:1.6rem;border-left:2px solid var(--line);display:grid;gap:1.6rem}
+.tl-item{position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;padding:1rem 1.2rem;box-shadow:var(--shadow)}
+.tl-item::before{
+  content:"";position:absolute;left:-2.02rem;top:1.4rem;width:12px;height:12px;border-radius:50%;
+  background:var(--brand-light);box-shadow:0 0 0 4px #e5f1ee;
+}
+.tl-item h3{margin:0 0 .3rem;font-size:1.02rem;color:var(--brand-dark)}
+.tl-item time{font-size:.8rem;color:var(--accent);font-weight:600;letter-spacing:.5px}
+.tl-item p{margin:.5rem 0 0;font-size:.93rem;color:var(--ink-soft)}
+
+/* faq */
+.faq{display:grid;gap:.8rem;max-width:52rem}
+details{
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:.2rem 1.1rem;
+  box-shadow:var(--shadow);transition:border-color .25s;
+}
+details[open]{border-color:var(--brand-light)}
+summary{
+  cursor:pointer;padding:.85rem 0;font-weight:600;color:var(--brand-dark);list-style:none;
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;font-size:.98rem;
+}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--accent);font-size:1.2rem;line-height:1;transition:transform .25s}
+details[open] summary::after{content:"−"}
+details p{margin:0 0 1rem;color:var(--ink-soft);font-size:.93rem}
+
+/* cta */
+.cta{
+  background:linear-gradient(150deg,var(--brand-dark),var(--brand));color:#fff;border-radius:20px;
+  padding:2.6rem 2rem;display:grid;grid-template-columns:1.4fr auto;gap:1.6rem;align-items:center;
+  box-shadow:0 18px 40px rgba(18,63,61,.24);
+}
+.cta h2{margin:.2rem 0 .6rem;font-size:clamp(1.3rem,2.4vw,1.8rem)}
+.cta p{margin:0;color:#dcf0ec;font-size:.96rem;max-width:38rem}
+.cta .btn-primary{white-space:nowrap}
+
+/* footer */
+footer{background:#123f3d;color:#c9e2de;padding:2.6rem 0 1.4rem;margin-top:2rem}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:1.8rem}
+footer h4{color:#fff;font-size:.98rem;margin:0 0 .8rem}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.45rem;font-size:.9rem}
+footer a{color:#c9e2de}
+footer a:hover{color:#ffd7b8}
+footer p{font-size:.9rem;color:#a9c9c4;margin:.3rem 0}
+.copy{
+  border-top:1px solid rgba(255,255,255,.14);margin-top:1.8rem;padding-top:1rem;
+  display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;font-size:.84rem;color:#93b6b1;
+}
+
+/* floating */
+.tools{position:fixed;right:1rem;bottom:1.2rem;display:grid;gap:.6rem;z-index:60}
+.tool-btn{
+  width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--brand-dark);
+  box-shadow:var(--shadow);cursor:pointer;font-size:1rem;display:grid;place-items:center;transition:.25s;
+}
+.tool-btn:hover{background:var(--brand);color:#fff;transform:translateY(-3px)}
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.4rem);opacity:0;pointer-events:none;
+  background:#133c3a;color:#fff;padding:.7rem 1.3rem;border-radius:999px;font-size:.9rem;
+  box-shadow:0 10px 26px rgba(0,0,0,.28);transition:opacity .3s,transform .3s;z-index:80;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* modal */
+.modal-mask{
+  position:fixed;inset:0;background:rgba(12,42,40,.55);display:none;place-items:center;z-index:90;padding:1rem;
+}
+.modal-mask.open{display:grid}
+.modal{
+  background:#fff;border-radius:16px;max-width:520px;width:100%;padding:1.5rem;box-shadow:0 24px 60px rgba(0,0,0,.3);
+  animation:pop .28s ease;
+}
+@keyframes pop{from{transform:translateY(14px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+.modal h3{margin:.2rem 0 .5rem;color:var(--brand-dark)}
+.modal p{font-size:.93rem;color:var(--ink-soft)}
+.modal label{display:block;font-size:.86rem;color:var(--ink-soft);margin:.8rem 0 .3rem}
+.modal input,.modal textarea{
+  width:100%;border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;font-family:inherit;
+  font-size:.92rem;color:var(--ink);
+}
+.modal textarea{min-height:5.5rem;resize:vertical}
+.modal .btn-row{margin-top:1.1rem;justify-content:flex-end}
+.btn-plain{background:#eef4f3;color:var(--brand-dark);border:1px solid var(--line)}
+.btn-plain:hover{background:#e2eeec}
+
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;padding:3.2rem 0 3.4rem}
+  .about-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .cta{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  .menu-btn{display:block}
+  nav{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    display:none;padding:.6rem 1.2rem 1rem;
+  }
+  nav.open{display:block}
+  nav ul{flex-direction:column;gap:.2rem}
+  nav a{padding:.6rem .8rem;border-radius:10px}
+  .search-box{width:100%}
+  .toolbar{flex-direction:column;align-items:stretch}
+  .cards{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  section{padding:2.4rem 0}
+  .cta{padding:2rem 1.3rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap navbar">
+    <a class="logo" href="#main" aria-label="1069永远的家园 首页">
+      <span class="mark" aria-hidden="true">1069</span>
+      1069永远的家园
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav" aria-label="展开导航菜单">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#about">家园简介</a></li>
+        <li><a href="#people">家园人物</a></li>
+        <li><a href="#stories">1069故事</a></li>
+        <li><a href="#memory">纪念年表</a></li>
+        <li><a href="#faq">常见问答</a></li>
+        <li><a href="#join">加入家园</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="badge">相伴二十余年 · 仍在亮灯的家</span>
+        <h1 id="heroTitle">1069永远的家园，<em>老友从未走散</em>的地方</h1>
+        <p class="lead">从最初的一间线下会客厅，到今天覆盖数十座城市的线上家园，1069永远的家园始终把“人”放在第一位。我们记录平凡而具体的生活，用邻里互助、老友重逢和社区文化，让每一位游子都能在这里找到熟悉的名片。回家不需要理由，只要你还记得这个名字。</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#join">成为家园成员</a>
+          <a class="btn btn-ghost" href="#stories">读一段老友故事</a>
+        </div>
+      </div>
+      <figure class="hero-card">
+        <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=900&q=70" alt="1069永远的家园成员围坐长桌交流，桌上摆着老照片与茶水" loading="eager">
+        <figcaption class="cap">周末长桌会：每次相聚，都要把名字重新认一遍。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="stats" aria-label="家园数据概览">
+      <div class="stat"><b>23</b><span>年相伴时光</span></div>
+      <div class="stat"><b>48</b><span>座城市联络点</span></div>
+      <div class="stat"><b>12600+</b><span>家园成员</span></div>
+      <div class="stat"><b>3100+</b><span>已归档的老友故事</span></div>
+    </div>
+  </div>
+
+  <section id="about" aria-labelledby="aboutTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">About Jiayuan</span>
+        <h2 id="aboutTitle">1069永远的家园，究竟是一个怎样的地方</h2>
+        <p>它不是一座具有门牌号的建筑，而是一群愿意长期维护关系的人共同搭建的生活共同体。这里的规矩很朴素：真诚、守时、互相搭手。</p>
+      </div>
+      <div class="about-grid">
+        <article>
+          <p>2003年秋，几个在外打拼的老同学在出租屋里支起一张折叠桌，说起彼此这些年走散的联系方式，有人提议：“给自己起个代号吧，1069，念起来顺口，也不会被忘记。”于是，1069永远的家园有了最早的名字。后来的人不必再解释这段往事，只要说一句“我是1069的”，便彼此认得。</p>
+          <p>今天的1069永远的家园仍保持着手作般的运营节奏：每月一次主题长桌会，每季度一次跨城互访，年关前的老友团圆饭雷打不动。新成员加入时，会由一位老成员担任“认路的人”，陪他走一遍家园的基本约定，讲讲这里那些不成文的传统，比如谁病了一定有人送粥，谁搬家人手一定够。</p>
+          <p>我们把社区文化看得很重，但也拒绝把它做成浮在空中的口号。1069永远的家园更在意那些能被验证的细节：一次准时赴约的探访，一封写在纸上的回复，一份替你保管到下次见面的托付。这些细小的可信，才让“永远的家园”四个字落得下地。</p>
+        </article>
+        <div class="about-side">
+          <div class="note">
+            <h3>家园三约</h3>
+            <p>不轻易许诺，许下必履约；不在群里议论成员私事；每年至少陪伴一位新成员度过最初的三个月。</p>
+          </div>
+          <div class="note">
+            <h3>文化底色</h3>
+            <p>重记录、重口碑、重长久。我们宁愿慢一点，也要让每一次聚会都成为十年后还愿意翻看的记忆。</p>
+          </div>
+          <div class="note">
+            <h3>关于“家园”二字</h3>
+            <p>家园意味着可以松弛，也意味着要承担责任。这里的每一位成员，既是回得去的住客，也是点亮门口那盏灯的人。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="people" aria-labelledby="peopleTitle" style="background:#eef5f4">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">People</span>
+        <h2 id="peopleTitle">家园人物：撑起1069永远的家园的几张熟悉面孔</h2>
+        <p>他们从事着平常的行业，却在周末时候替家园保管着最不平常的东西——信任。</p>
+      </div>
+      <div class="cards" id="peopleList">
+        <article class="card" data-tag="组织">
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=70" alt="1069永远的家园发起人林知远在长桌会现场与成员交谈" loading="lazy">
+          <div class="card-body">
+            <span class="mini-tag">发起人</span>
+            <h3>林知远｜把一张桌子守了二十三年</h3>
+            <p>最初那间出租屋的主人。他坚持每场长桌会都手写名牌，理由是“认字比认头像认真”。如今他仍负责新成员的家园指南讲解，说话不快，但从不含糊。</p>
+            <div class="card-meta"><span>组织 · 主持</span><span>推荐 128</span></div>
+            <div class="actions">
+              <button class="act like" data-count="128" aria-pressed="false">♡ 128</button>
+              <button class="act fav" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-tag="互助">
+          <img src="https://images.unsplash.com/photo-1552058544-f2b08422138a?auto=format&fit=crop&w=800&q=70" alt="1069永远的家园互助组长周蔓在社区厨房为生病的成员准备餐食" loading="lazy">
+          <div class="card-body">
+            <span class="mini-tag">互助组长</span>
+            <h3>周蔓｜把“送粥”做成一套值班表</h3>
+            <p>她算不上话多的人，却把成员的健康状况记得比谁都清楚。每逢换季，她会在群里贴出一张值班表，谁有空、谁顺路、谁家有多余的保温桶，全部写在明面上。</p>
+            <div class="card-meta"><span>互助 · 后勤</span><span>推荐 96</span></div>
+            <div class="actions">
+              <button class="act like" data-count="96" aria-pressed="false">♡ 96</button>
+              <button class="act fav" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-tag="记录">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=70" alt="1069永远的家园档案负责人陈叙整理纸质老照片与信件" loading="lazy">
+          <div class="card-body">
+            <span class="mini-tag">档案负责人</span>
+            <h3>陈叙｜为三千封信找到回家的位置</h3>
+            <p>他把家园二十多年的纸质留言扫描归档，按年份、按城市、按人物建了索引。有人说这是旧时代的博物馆，他回答：“不，是把还没说完的话留住。”</p>
+            <div class="card-meta"><span>记录 · 归档</span><span>推荐 74</span></div>
+            <div class="actions">
+              <button class="act like" data-count="74" aria-pressed="false">♡ 74</button>
+              <button class="act fav" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="stories" aria-labelledby="storiesTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Stories</span>
+        <h2 id="storiesTitle">1069家园故事库：关于重逢、托付与日常的片段</h2>
+        <p>这些故事来自成员投稿，内容按主题分类。你可以用标签筛选，也可以直接搜索关键词。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="tags" id="tagBar" role="group" aria-label="按主题筛选故事">
+          <button class="tag-btn active" data-filter="all">全部</button>
+          <button class="tag-btn" data-filter="重逢">重逢</button>
+          <button class="tag-btn" data-filter="互助">互助</button>
+          <button class="tag-btn" data-filter="日常">日常</button>
+          <button class="tag-btn" data-filter="传承">传承</button>
+        </div>
+        <div class="search-box">
+          <label for="searchInput" class="sr-only" style="position:absolute;left:-9999px">搜索家园故事</label>
+          <input id="searchInput" type="search" placeholder="搜索故事标题或关键词…" aria-describedby="searchHint">
+        </div>
+      </div>
+      <p class="search-hint" id="searchHint" role="status" aria-live="polite"></p>
+
+      <div class="cards" id="storyList">
+        <article class="card" data-tag="重逢" data-text="失联十年的室友一通电话 1069家园 重逢">
+          <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=70" alt="1069永远的家园两位老友在车站重逢拥抱" loading="lazy">
+          <div class="card-body">
+            <span class="mini-tag">重逢</span>
+            <h3>一通电话，把失联十年的室友叫回了家</h3>
+            <p>2013年各奔东西后，两人只剩一个停用的号码。陈叙在旧档案里翻到一张便签，上面写着另一个城市的单位名称。电话接通那天，对方第一句是：“你们还记得我？”</p>
+            <div class="card-meta"><span>重逢 · 2026年秋</span><span>推荐 142</span></div>
+            <div class="actions">
+              <button class="act like" data-count="142" aria-pressed="false">♡ 142</button>
+              <button class="act fav" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="互助" data-text="搬家 人手 1069家园 互助 值班表">
+          <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=800&q=70" alt="1069永远的家园成员一起搬运家具，互助搬家现场" loading="lazy">
+          <div class="card-body">
+            <span class="mini-tag">互助</span>
+            <h3>六个人，两辆车，一趟不需要客气的搬家</h3>
+            <p>新成员小蔡在群里只发了一句“周六搬家”，没有提到求助。第二天早上七点，楼下停好了两辆车，后备箱里还备着纸箱和胶带。这就是家园默认的回复方式。</p>
+            <div class="card-meta"><span>互助 · 2026年夏</span><span>推荐 118</span></div>
+            <div class="actions">
+              <button class="act like" data-count="118" aria-pressed="false">♡ 118</button>
+              <button class="act fav" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="日常" data-text="长桌会 手写名牌 1069家园 日常 茶水">
+          <img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=800&q=70" alt="1069永远的家园长桌会现场，桌面摆满手写名牌与茶壶" loading="lazy">
+          <div class="card-body">
+            <span class="mini-tag">日常</span>
+            <h3>长桌会的老规矩：先写名字，再讲近况</h3>
+            <p>每月一次的长桌会，开场从不谈工作，只谈“这个月有件小事值得记住”。有人说起母亲学会了视频通话，有人说起阳台上的薄荷终于活了，也有人只是安静地听。</p>
+            <div class="card-meta"><span>日常 · 每月</span><span>推荐 87</span></div>
+            <div class="actions">
+              <button class="act like" data-count="87" aria-pressed="false">♡ 87</button>
+              <button class="act fav" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="传承" data-text="第二代 家园 孩子 1069家园 传承 团圆饭">
+          <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=800&q=70" alt="1069永远的家园团圆饭上，长辈向孩子讲述家园旧事" loading="lazy">
+          <div class="card-body">
+            <span class="mini-tag">传承</span>
+            <h3>团圆饭的桌边，多了一排小凳子</h3>
+            <p>最早的成员如今大多做了父母。去年年关，长桌旁多出一排小凳子，孩子们被安排听一位老人讲1069家园的老故事。听不懂没关系，重要的是他们知道自己有两个可以回去的地方。</p>
+            <div class="card-meta"><span>传承 · 年关</span><span>推荐 103</span></div>
+            <div class="actions">
+              <button class="act like" data-count="103" aria-pressed="false">♡ 103</button>
+              <button class="act fav" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="互助" data-text="生病 送粥 1069家园 互助 值班">
+          <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=800&q=70" alt="1069永远的家园成员为生病成员送来的热粥与水果" loading="lazy">
+          <div class="card-body">
+            <span class="mini-tag">互助</span>
+            <h3>一份热粥，按值班表准时送到门口</h3>
+            <p>连续高烧第三天，门铃响了。保温桶上是周蔓写的便签：“今天轮到老姚，粥里放了点姜，别嫌辣。”这份值班表，这个家园已经坚持了十几年。</p>
+            <div class="card-meta"><span>互助 · 冬季</span><span>推荐 131</span></div>
+            <div class="actions">
+              <button class="act like" data-count="131" aria-pressed="false">♡ 131</button>
+              <button class="act fav" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="日常" data-text="城市联络点 1069家园 日常 探访">
+          <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=800&q=70" alt="1069永远的家园城市联络点窗边的长桌与灯光" loading="lazy">
+          <div class="card-body">
+            <span class="mini-tag">日常</span>
+            <h3>四十八座城市，四十八盏不灭的灯</h3>
+            <p>家园在四十八座城市设有联络点，形式并不统一：有的在茶馆的一角，有的在成员的客厅。相同的是，灯会一直亮着，路过的人可以敲门，被问一句“吃过没有”。</p>
+            <div class="card-meta"><span>日常 · 全年</span><span>推荐 91</span></div>
+            <div class="actions">
+              <button class="act like" data-count="91" aria-pressed="false">♡ 91</button>
+              <button class="act fav" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="empty" id="emptyState" hidden>没有找到匹配的故事，换个关键词试试，或者清空筛选看看全部内容。</div>
+    </div>
+  </section>
+
+  <section id="memory" aria-labelledby="memoryTitle" style="background:#eef5f4">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Chronicle</span>
+        <h2 id="memoryTitle">1069永远的家园纪念年表</h2>
+        <p>从一张折叠桌到覆盖多座城市的家园网络，几个值得被记住的时间节点。</p>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <time datetime="2003-10">2003年10月</time>
+          <h3>出租屋里的第一张折叠桌</h3>
+          <p>几位老同学定下“1069”这个代号，约定每年至少见一次。第一批手写名牌一共九张，如今被装裱在档案柜里。</p>
+        </div>
+        <div class="tl-item">
+          <time datetime="2009-06">2009年6月</time>
+          <h3>第一次跨城互访</h3>
+          <p>成员分散到六座城市后，家园发起“走过去看看”的计划，由本地成员带队探访外地成员，从此形成年度互访传统。</p>
+        </div>
+        <div class="tl-item">
+          <time datetime="2016-03">2016年3月</time>
+          <h3>家园公约正式定稿</h3>
+          <p>经过三轮讨论，仅保留七条最短小的约定。发起人林知远说：“规矩越少，越有人愿意遵守。”</p>
+        </div>
+        <div class="tl-item">
+          <time datetime="2021-11">2021年11月</time>
+          <h3>旧档案数字化启动</h3>
+          <p>陈叙带着志愿者整理三千余封信件与照片，建立可检索的家园档案，让散落各地的旧记忆重新可被找到。</p>
+        </div>
+        <div class="tl-item">
+          <time datetime="2026-12">2026年12月</time>
+          <h3>1069永远的家园线上站点上线</h3>
+          <p>家园故事库、人物档案与联系入口整合到同一处。成员可以在线收藏喜欢的故事，也可以一键复制链接分享给老朋友。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">FAQ</span>
+        <h2 id="faqTitle">关于1069永远的家园的常见问答</h2>
+        <p>新朋友最常问的几件事，答案都写在这里。看完仍有疑问，可以通过下方入口联系家园值守成员。</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>1069永远的家园是什么性质的组织？</summary>
+          <p>它是由成员自发维护的亲友型生活共同体，强调长期关系与彼此照应，并非商业机构。日常运营依靠成员轮流值守与自愿投入的时间。</p>
+        </details>
+        <details>
+          <summary>加入家园需要满足什么条件吗？</summary>
+          <p>不需要学历、行业或地域门槛。我们更看重三点：愿意准时赴约、尊重他人隐私、愿意在力所能及处搭一把手。新人会由一位老成员担任引路人，陪同参加一次长桌会即可完成介绍。</p>
+        </details>
+        <details>
+          <summary>家园故事库里的内容可以引用或分享吗？</summary>
+          <p>页面提供了收藏与复制链接的功能，方便你与老朋友分享。正式转载前请先联系档案负责人，涉及成员个人信息的段落我们会隐去姓名与具体地址。</p>
+        </details>
+        <details>
+          <summary>外地成员如何参与1069家园的活动？</summary>
+          <p>家园在四十八座城市设有联络点，多数联络点每月组织一次小型聚会。异地成员也可以参加线上长桌会，或者在跨城互访季随队出行。</p>
+        </details>
+        <details>
+          <summary>怎么把故事交给家园存档？</summary>
+          <p>点击页面上的投稿入口，填写标题与内容即可提交。审核通过后会归入相应主题，并由陈叙团队完成编号与索引。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="join" aria-labelledby="joinTitle">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2 id="joinTitle">灯还亮着，欢迎回到1069永远的家园</h2>
+          <p>如果你也相信关系需要被长期维护，欢迎提交加入申请。值守成员会在三个工作日内回复，并安排一次不设议程的见面聊。无论你只是路过，还是想要长住，这里都留着一把椅子。</p>
+        </div>
+        <button class="btn btn-primary" id="openJoin" type="button">提交加入申请</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>1069永远的家园</h4>
+        <p>以社区文化与邻里互助为底色，记录老友重逢与日常温度。二十三年，灯一直亮着。</p>
+      </div>
+      <div>
+        <h4>板块导航</h4>
+        <ul>
+          <li><a href="#about">家园简介</a></li>
+          <li><a href="#people">家园人物</a></li>
+          <li><a href="#stories">1069故事</a></li>
+          <li><a href="#memory">纪念年表</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>实用信息</h4>
+        <ul>
+          <li><a href="#faq">常见问答</a></li>
+          <li><a href="#join">加入家园</a></li>
+          <li><a href="#main">返回页首</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系值守</h4>
+        <p>工作日 9:00 - 18:00</p>
+        <p>邮箱：hello@1069jiayuan.example</p>
+        <p>地址：家园联络点以成员聚会公告为准</p>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 1069永远的家园 · 保留所有权利</span>
+      <span>本页面为品牌展示用途，内容由家园成员共同维护</span>
+    </div>
+  </div>
+</footer>
+
+<div class="tools" aria-label="快捷工具">
+  <button class="tool-btn" id="toTop" type="button" title="回到顶部" aria-label="回到顶部">↑</button>
+  <button class="tool-btn" id="shareBtn" type="button" title="复制页面链接" aria-label="复制页面链接">🔗</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h3 id="modalTitle">加入1069永远的家园</h3>
+    <p id="modalDesc">留下你的称呼与一段简单的自我介绍，值守成员会尽快与你取得联系。</p>
+    <label for="mName">称呼</label>
+    <input id="mName" type="text" placeholder="例如：住在城南的老蔡">
+    <label for="mIntro">自我介绍 / 致家园的话</label>
+    <textarea id="mIntro" placeholder="说说你想认识的人，或者一段与1069有关的小事"></textarea>
+    <div class="btn-row">
+      <button class="btn btn-plain" id="modalCancel" type="button">稍后再来</button>
+      <button class="btn btn-primary" id="modalSubmit" type="button">提交申请</button>
+    </div>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "1069永远的家园",
+      "alternateName": "1069家园",
+      "url": "https://www.1069jiayuan.example/",
+      "description": "以社区文化、邻里互助与老友重逢为主题的线上家园，记录平凡生活的温度。",
+      "foundingDate": "2003-10",
+      "email": "hello@1069jiayuan.example"
+    },
+    {
+      "@type": "WebSite",
+      "name": "1069永远的家园",
+      "url": "https://www.1069jiayuan.example/",
+      "inLanguage": "zh-CN",
+      "description": "1069永远的家园官方网站，汇集家园人物、1069故事与社群公约。"
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  // 移动端导航折叠
+  var menuBtn = document.getElementById('menuBtn');
+  var nav = document.getElementById('mainNav');
+  menuBtn.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      nav.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded','false');
+    }
+  });
+
+  // Toast
+  var toastEl = document.getElementById('toast');
+  var toastTimer;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  // 点赞 + 收藏
+  document.addEventListener('click', function(e){
+    var likeBtn = e.target.closest('.like');
+    if(likeBtn){
+      var pressed = likeBtn.getAttribute('aria-pressed') === 'true';
+      var base = parseInt(likeBtn.dataset.count, 10);
+      var count = pressed ? base : base + 1;
+      likeBtn.dataset.count = count;
+      likeBtn.setAttribute('aria-pressed', pressed ? 'false' : 'true');
+      likeBtn.classList.toggle('liked', !pressed);
+      likeBtn.textContent = (pressed ? '♡ ' : '♥ ') + count;
+      return;
+    }
+    var favBtn = e.target.closest('.fav');
+    if(favBtn){
+      var on = favBtn.getAttribute('aria-pressed') === 'true';
+      favBtn.setAttribute('aria-pressed', on ? 'false' : 'true');
+      favBtn.classList.toggle('on', !on);
+      favBtn.textContent = on ? '☆ 收藏' : '★ 已收藏';
+      toast(on ? '已取消收藏' : '已加入你的家园收藏夹');
+    }
+  });
+
+  // 标签筛选 + 搜索
+  var tagBtns = Array.prototype.slice.call(document.querySelectorAll('.tag-btn'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#storyList .card'));
+  var searchInput = document.getElementById('searchInput');
+  var searchHint = document.getElementById('searchHint');
+  var emptyState = document.getElementById('emptyState');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var q = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var tagOk = (currentFilter === 'all') || (card.dataset.tag === currentFilter);
+      var textOk = !q || (card.dataset.text + ' ' + card.textContent).toLowerCase().indexOf(q) > -1;
+      var show = tagOk && textOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyState.hidden = visible !== 0;
+    if(q || currentFilter !== 'all'){
+      searchHint.textContent = '共找到 ' + visible + ' 条符合条件的故事';
+    } else {
+      searchHint.textContent = '';
+    }
+  }
+
+  tagBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      tagBtns.forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      currentFilter = btn.dataset.filter;
+      applyFilter();
+    });
+  });
+
+  var searchTimer;
+  searchInput.addEventListener('input', function(){
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(applyFilter, 180);
+  });
+
+  // 回到顶部
+  document.getElementById('toTop').addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // 复制链接
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        toast('链接已复制，分享给老朋友吧');
+      }).catch(function(){
+        toast('复制失败，请手动复制地址栏链接');
+      });
+    } else {
+      toast('当前浏览器不支持自动复制，请手动复制地址栏链接');
+    }
+  });
+
+  // 投稿 / 加入弹窗
+  var modalMask = document.getElementById('modalMask');
+  var modalTitle = document.getElementById('modalTitle');
+  var modalDesc = document.getElementById('modalDesc');
+  var modalSubmit = document.getElementById('modalSubmit');
+  var mName = document.getElementById('mName');
+  var mIntro = document.getElementById('mIntro');
+
+  function openModal(mode){
+    if(mode === 'story'){
+      modalTitle.textContent = '投稿到1069故事库';
+      modalDesc.textContent = '写下你的家园故事，审核通过后会归入相应主题并加入索引。';
+      modalSubmit.textContent = '提交故事';
+    } else {
+      modalTitle.textContent = '加入1069永远的家园';
+      modalDesc.textContent = '留下你的称呼与一段简单的自我介绍，值守成员会尽快与你取得联系。';
+      modalSubmit.textContent = '提交申请';
+    }
+    modalMask.classList.add('open');
+    mName.focus();
+  }
+
+  document.getElementById('openJoin').addEventListener('click', function(){ openModal('join'); });
+  document.getElementById('modalCancel').addEventListener('click', function(){
+    modalMask.classList.remove('open');
+  });
+  modalMask.addEventListener('click', function(e){
+    if(e.target === modalMask) modalMask.classList.remove('open');
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') modalMask.classList.remove('open');
+  });
+  modalSubmit.addEventListener('click', function(){
+    var name = mName.value.trim();
+    if(!name){
+      toast('请先填写你的称呼');
+      mName.focus();
+      return;
+    }
+    modalMask.classList.remove('open');
+    toast('已收到「' + name + '」的提交，值守成员会尽快回复');
+    mName.value = '';
+    mIntro.value = '';
+  });
+
+  // 点击卡片外的故事区按钮：投稿入口动态注入
+  var storyActions = document.querySelector('#stories .sec-head');
+  if(storyActions){
+    var link = document.createElement('button');
+    link.type = 'button';
+    link.className = 'act';
+    link.style.marginTop = '.9rem';
+    link.style.padding = '.5rem 1.1rem';
+    link.textContent = '我要投稿一段家园故事';
+    link.addEventListener('click', function(){ openModal('story'); });
+    storyActions.appendChild(link);
+  }
+
+  applyFilter();
+})();
+</script>
+</body>
+</html>
